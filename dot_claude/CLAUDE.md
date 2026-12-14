@@ -30,7 +30,7 @@
 - **成果物を報告するとき:** 成果物を確認できるスクリーンショットか URL を提示する。
 - **diff を提示するとき:** `cmux diff` で表示する。未コミットの変更は `cmux diff --unstaged`（ステージ済みなら `--staged`、ブランチ全体なら `--branch`）を使う。作業ディレクトリが git worktree の場合や別の worktree の変更を見せる場合は `--repo <worktree のパス>` を付ける。diff を Markdown ファイルに書き出して `cmux markdown open` で代用しない。
 - **ファイルを生成したとき:** 種類に応じて開いて内容を確認すること。確認は取らない。開き先は必ず現在の workspace と surface を明示する。`cmux identify` を実行し、`focused` の `workspace_ref` と `surface_ref` を取得して、`--workspace` と `--surface` に渡す。環境変数の `CMUX_WORKSPACE_ID` / `CMUX_SURFACE_ID` は古くなることがあるので使わない。Markdown は `cmux markdown open <絶対パス> --workspace <ref> --surface <ref>` で開く。HTML は `/cmux-browser`（`cmux browser open file://...`）で開く。
-- cmux コマンドが失敗したら `cmux ping` で接続を確かめる。エラーになったら、`CMUX_SOCKET_PATH="$(cat "$HOME/Library/Application Support/cmux/last-socket-path")"` を付けて `cmux ping` を再実行し、通ればその後の cmux コマンドにも同じ `CMUX_SOCKET_PATH` を付けて実行する。
+- cmux コマンドは、環境変数の ID（`CMUX_WORKSPACE_ID` / `CMUX_SURFACE_ID` など）を使わず、`cmux identify` で得た現在の ref を `--workspace` と `--surface` に明示して実行する。
 
 ### Claude デスクトップアプリ
 
