@@ -60,13 +60,6 @@
   - 既存のブランチは下から順に `gh stack init <下のブランチ> <中のブランチ> <上のブランチ>` で取り込み、`gh stack submit --auto` で push と PR 作成をまとめて行う（`--auto` だと Draft で作られる）。作成後に各 PR のタイトルと description をテンプレートに沿って書き直す。
   - 下の PR を直したら、上のブランチを載せ直してから `gh stack submit` で反映する。
 - PR description を更新するときは、必ず現在の description を取得してから、その内容をベースに更新すること。他の人間が手動で追加したスクリーンショットなどの既存の内容（画像 URL など）を勝手に削除・上書きしないこと。
-- PR / Issue の description やコメントに画像（スクリーンショット・プレビュー）を貼るときは、`gh attach` でアップロードした `github.com/user-attachments` の URL を使うこと。gmage（`g.cookpad.com` / `s3.g.cookpad.com`）の URL は GitHub 上で表示されないので、PR の description には貼らない。
-  - `gh attach` は拡張機能 `sudosubin/gh-attach`（インストール済み）。無ければ `gh extension install sudosubin/gh-attach`。
-  - 使い方: `gh attach <file>... -R <owner>/<repo> --json name,href`。複数ファイルを渡せる。各ファイルが `https://github.com/user-attachments/assets/<uuid>` の URL で返る。`--markdown` なら `![name](url)` の形式で出る。
-  - デフォルトは `gh` の認証トークンでアップロードする。失敗したときだけブラウザの Cookie にフォールバックするので、`--browser` / `--profile` / `--session-token` は明示的に頼まれたとき以外は使わない。
-  - 対応形式は PNG / JPEG / GIF / WebP / SVG（10 MiB まで）と MP4 / MOV / WebM（100 MiB まで）。
-  - URL を description に埋め込んだあと、`gh api repos/<owner>/<repo>/pulls/<number> -H "Accept: application/vnd.github.full+json" --jq .body_html` で `<img src>` が `private-user-images.githubusercontent.com` に解決されていれば表示できている。`curl` で `user-attachments` の URL を直接叩いてもログイン画面の HTML が返るだけで、確認にならない。
-  - PR のコメントや description に埋め込まれていない添付は、他の人には 404 になることがある。アップロードしたらすぐに description に反映すること。
 
 ## Xcode
 
