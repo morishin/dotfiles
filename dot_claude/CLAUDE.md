@@ -52,6 +52,8 @@
 
 - リポジトリルールがあれば、それに従う。
 - なければ、レビューしやすさのためタスクが完了するごとに git commit を行う。
+- 次の条件をすべて確かめられた場合は、commit の後の push まで、ユーザーに確認せず自律的に行う。条件は、`.github/workflows` を確認し、push で release・deploy・publish が走らないこと。
+- 条件を確かめられない場合、または release・deploy・publish が走る場合は、push の前にユーザーに確認する。
 
 ## PR
 
