@@ -32,7 +32,7 @@
 - **ファイルを生成したとき:** 種類に応じて開いて内容を確認すること。
   - cmux 環境: HTML は `/cmux-browser`（`cmux browser open file://...`）、Markdown は `/cmux-markdown`（`cmux markdown open ...`）で開く。
   - デスクトップアプリ: ファイルのパスを伝える。
-- cmux コマンドを使う前に `cmux ping` で接続を確かめる。エラーになったら、`CMUX_SOCKET_PATH="$(cat "$HOME/Library/Application Support/cmux/last-socket-path")"` を付けて `cmux ping` を再実行し、通ればその後の cmux コマンドにも同じ `CMUX_SOCKET_PATH` を付けて実行する。
+- cmux コマンドが失敗したら `cmux ping` で接続を確かめる。エラーになったら、`CMUX_SOCKET_PATH="$(cat "$HOME/Library/Application Support/cmux/last-socket-path")"` を付けて `cmux ping` を再実行し、通ればその後の cmux コマンドにも同じ `CMUX_SOCKET_PATH` を付けて実行する。
 
 ## コミット
 
