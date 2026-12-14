@@ -26,9 +26,8 @@
 
 実行環境によって表示手段を切り替える。環境変数 `CMUX_PANEL_ID` が設定されていれば cmux 環境、なければ Claude デスクトップアプリとして扱う。
 
-- **コードに変更を加えたとき:** 実装が一段落した時点で、変更内容を人間に確認してもらう。
-  - cmux 環境: `cmux diff` で表示する。未コミットの変更は `cmux diff --unstaged`（ステージ済みなら `--staged`、ブランチ全体なら `--branch`）を使う。作業ディレクトリが git worktree の場合や別の worktree の変更を見せる場合は `--repo <worktree のパス>` を付ける。diff を Markdown ファイルに書き出して `cmux markdown open` で代用しない。
-  - デスクトップアプリ: コマンドは実行せず、「アプリの差分ビューで確認してください」と伝える。
+- **成果物を報告するとき:** 成果物を確認できるスクリーンショットか URL を提示する。
+- **diff を提示するとき:** cmux 環境では `cmux diff` で表示する。未コミットの変更は `cmux diff --unstaged`（ステージ済みなら `--staged`、ブランチ全体なら `--branch`）を使う。作業ディレクトリが git worktree の場合や別の worktree の変更を見せる場合は `--repo <worktree のパス>` を付ける。diff を Markdown ファイルに書き出して `cmux markdown open` で代用しない。Claude デスクトップアプリでは、アプリの機能（差分ビュー）で見せる。
 - **ファイルを生成したとき:** 種類に応じて開いて内容を確認すること。
   - cmux 環境: HTML は `/cmux-browser`（`cmux browser open file://...`）、Markdown は `/cmux-markdown`（`cmux markdown open ...`）で開く。
   - デスクトップアプリ: ファイルのパスを伝える。
