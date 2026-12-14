@@ -29,7 +29,7 @@
 - **成果物を報告するとき:** 成果物を確認できるスクリーンショットか URL を提示する。
 - **diff を提示するとき:** cmux 環境では `cmux diff` で表示する。未コミットの変更は `cmux diff --unstaged`（ステージ済みなら `--staged`、ブランチ全体なら `--branch`）を使う。作業ディレクトリが git worktree の場合や別の worktree の変更を見せる場合は `--repo <worktree のパス>` を付ける。diff を Markdown ファイルに書き出して `cmux markdown open` で代用しない。Claude デスクトップアプリでは、アプリの機能（差分ビュー）で見せる。
 - **ファイルを生成したとき:** 種類に応じて開いて内容を確認すること。
-  - cmux 環境: HTML は `/cmux-browser`（`cmux browser open file://...`）、Markdown は `/cmux-markdown`（`cmux markdown open ...`）で開く。
+  - cmux 環境: Markdown は生成したら自動で `cmux markdown open <絶対パス> --workspace <現在の workspace> --surface <現在の surface>` で開く。確認は取らない。環境変数の `CMUX_WORKSPACE_ID` / `CMUX_SURFACE_ID` は古くなることがあるので使わず、`cmux identify` で得た現在の ref を明示する。HTML は `/cmux-browser`（`cmux browser open file://...`）で開く。
   - デスクトップアプリ: ファイルのパスを伝える。
 - cmux コマンドが失敗したら `cmux ping` で接続を確かめる。エラーになったら、`CMUX_SOCKET_PATH="$(cat "$HOME/Library/Application Support/cmux/last-socket-path")"` を付けて `cmux ping` を再実行し、通ればその後の cmux コマンドにも同じ `CMUX_SOCKET_PATH` を付けて実行する。
 
